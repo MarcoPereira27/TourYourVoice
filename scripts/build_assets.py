@@ -13,7 +13,7 @@ What it does:
 - Audio becomes 96k MP3, which every current browser plays (the two WAVs alone
   were 109 MB).
 - Videos are copied as they are.
-- public/assets/manifest.json lists every texture, animation, sound and video.
+- src/assets-manifest.json lists every texture, animation, sound and video.
 """
 import json
 import shutil
@@ -225,7 +225,7 @@ def main():
     if "--no-audio" not in sys.argv:
         build_audio(manifest)
     build_video(manifest)
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    (ROOT / "src" / "assets-manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"public/assets: {len(manifest['images'])} images, {len(manifest['anims'])} animations, "
           f"{len(manifest['audio'])} sounds, {len(manifest['video'])} videos, {size / 1e6:.1f} MB")

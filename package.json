@@ -1,0 +1,21 @@
+{
+  "name": "touryourvoice",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-legacy.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "assets": "python3 scripts/build_assets.py"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.1",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
